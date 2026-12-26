@@ -31,22 +31,22 @@ echo ">>> building and running $APP examples under QEMU"
 # to the host target. The armv6m build is selected purely by the target triple
 # (see `examples-apps/Cargo.toml`).
 cd ${APP_DIR}
-cargo build --example hello_rtic --features swtasks $TARGET_FLAGS
-timeout --foreground 30s bash -c "cargo run --example hello_rtic --features swtasks $TARGET_FLAGS"
+cargo build --release --example hello_rtic --features swtasks $TARGET_FLAGS
+timeout --foreground 30s bash -c "cargo run --release --example hello_rtic --features swtasks $TARGET_FLAGS"
 
 echo ""
 echo ">>> running sw_queue_depth"
-cargo build --example sw_queue_depth --features swtasks $TARGET_FLAGS
-timeout --foreground 30s bash -c "cargo run --example sw_queue_depth --features swtasks $TARGET_FLAGS"
+cargo build --release --example sw_queue_depth --features swtasks $TARGET_FLAGS
+timeout --foreground 30s bash -c "cargo run --release --example sw_queue_depth --features swtasks $TARGET_FLAGS"
 
 echo ""
 echo ">>> running async_ping_pong with async feature"
-cargo build --example async_ping_pong --features async $TARGET_FLAGS
-timeout --foreground 60s bash -c "cargo run --example async_ping_pong --features async $TARGET_FLAGS"
+cargo build --release --example async_ping_pong --features async $TARGET_FLAGS
+timeout --foreground 60s bash -c "cargo run --release --example async_ping_pong --features async $TARGET_FLAGS"
 
 echo ""
 echo ">>> running async_queue_depth with async feature"
-cargo build --example async_queue_depth --features async $TARGET_FLAGS
-timeout --foreground 60s bash -c "cargo run --example async_queue_depth --features async $TARGET_FLAGS"
+cargo build --release --example async_queue_depth --features async $TARGET_FLAGS
+timeout --foreground 60s bash -c "cargo run --release --example async_queue_depth --features async $TARGET_FLAGS"
 
 cd -

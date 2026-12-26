@@ -735,3 +735,68 @@ fn codegen_emits_async_prio_limit() {
         "async prio limit = u8::MAX when no async dispatchers exist",
     );
 }
+
+#[test]
+fn codegen_entry_start_binds_exec_slots_in_outer_scope() {
+    let pass = AsyncPass::new(MockAsyncBackend {
+        cross: false,
+        core_check: false,
+    });
+    let _ = pass
+        .run_pass(
+            common::single_core_sw_args(),
+            common::app_mod(quote! {
+                #[async_task(priority = 2)]
+                struct Ping;
+                impl RticAsyncTask for Ping {
+                    type SpawnInput = ();
+                    fn exec(&mut self, _input: ()) {}
+                }
+
+                #[async_task(priority = 2)]
+                struct Pong;
+                impl RticAsyncTask for Pong {
+                    type SpawnInput = ();
+                    fn exec(&mut self, _input: ()) {}
+                }
+            }),
+        )
+        .expect("pass succeeds");
+
+    let injected = pass
+        .main_injection(&rticx_core::MainInjectionPoint::EntryStart, 0)
+        .expect("EntryStart injection must be emitted");
+    let block: syn::Block =
+        syn::parse2(quote!({ #injected })).expect("EntryStart injection must parse as statements");
+
+    // Ensure no ExecSlot is wrapped in an inner `{ ... }` block whose closing
+    // brace would emit `StorageDead` and let LLVM overlap distinct slots.
+    for stmt in &block.stmts {
+        assert!(
+            !matches!(stmt, syn::Stmt::Expr(syn::Expr::Block(_), _)),
+            "ExecSlot binding must not be scoped inside a nested block:\n{injected}"
+        );
+    }
+
+    let rendered = injected.to_string();
+    assert_section_present(
+        &rendered,
+        quote! {
+            let __rticx_internal__Ping__slot = core :: mem :: ManuallyDrop :: new (
+                rticx_async :: executor :: ExecSlot :: new_from_witness (__rticx_async_Ping)
+            ) ;
+            __rticx_internal__Ping__PTR . store (& * __rticx_internal__Ping__slot as * const _ as * const ()) ;
+        },
+        "top-level Ping ExecSlot binding",
+    );
+    assert_section_present(
+        &rendered,
+        quote! {
+            let __rticx_internal__Pong__slot = core :: mem :: ManuallyDrop :: new (
+                rticx_async :: executor :: ExecSlot :: new_from_witness (__rticx_async_Pong)
+            ) ;
+            __rticx_internal__Pong__PTR . store (& * __rticx_internal__Pong__slot as * const _ as * const ()) ;
+        },
+        "top-level Pong ExecSlot binding",
+    );
+}

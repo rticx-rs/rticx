@@ -1,6 +1,6 @@
 [package]
 name = "rticx-cortex-m"
-version = "0.2.0"
+version = "0.2.1"
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
@@ -16,7 +16,7 @@ test = false
 bench = false
 
 [dependencies]
-cortex-m = "0.7.8"
+cortex-m = "0.7.10"
 rticx-cortex-m-macro = { workspace = true }
 rticx-async = { workspace = true, optional = true }
 rticx-spsc = { workspace = true }
