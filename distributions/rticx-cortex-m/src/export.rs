@@ -221,10 +221,10 @@ mod source_mask {
     // enables interrupts
     #[inline(always)]
     unsafe fn set_enable_mask<const M: usize>(mask: Mask<M>) {
-        for i in 0..M {
+        for (i, &mask) in mask.0.iter().enumerate() {
             // This check should involve compile time constants and be optimized out.
-            if mask.0[i] != 0 {
-                unsafe { (*cortex_m::peripheral::NVIC::PTR).iser[i].write(mask.0[i]) };
+            if mask != 0 {
+                unsafe { (*cortex_m::peripheral::NVIC::PTR).iser[i].write(mask) };
             }
         }
     }
@@ -232,10 +232,10 @@ mod source_mask {
     // disables interrupts
     #[inline(always)]
     unsafe fn clear_enable_mask<const M: usize>(mask: Mask<M>) {
-        for i in 0..M {
+        for (i, &mask) in mask.0.iter().enumerate() {
             // This check should involve compile time constants and be optimized out.
-            if mask.0[i] != 0 {
-                unsafe { (*cortex_m::peripheral::NVIC::PTR).icer[i].write(mask.0[i]) };
+            if mask != 0 {
+                unsafe { (*cortex_m::peripheral::NVIC::PTR).icer[i].write(mask) };
             }
         }
     }
