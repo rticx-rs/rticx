@@ -133,17 +133,20 @@ impl<'a> CodeGen<'a> {
             for task in all_tasks {
                 let wrapper_fn_ident = utils::async_wrapper_ident(task.name());
                 let ptr_ident = utils::exec_ptr_ident(task.name());
+                let slot_ident = utils::exec_slot_ident(task.name());
 
                 // Each core's entry function allocates the slots of its own
-                // tasks (on its own stack); the injection for a core is looked
-                // up by `sub_app.core` in `main_injection`.
+                // tasks directly in its top-level scope (never inside a
+                // temporary `{ ... }` block). `ManuallyDrop` only suppresses
+                // `Drop::drop` and does not extend storage lifetime past block
+                // exit; ending a block emits `StorageDead` / `llvm.lifetime.end`,
+                // allowing LLVM stack-slot coloring under `--release` to overlap
+                // distinct task slots on the same stack address.
                 stmts.entry(sub_app.core).or_default().push(quote! {
-                    {
-                        let __s = core::mem::ManuallyDrop::new(
-                            #async_runtime_path::executor::ExecSlot::new_from_witness(#wrapper_fn_ident)
-                        );
-                        #ptr_ident.store(&*__s as *const _ as *const ());
-                    }
+                    let #slot_ident = core::mem::ManuallyDrop::new(
+                        #async_runtime_path::executor::ExecSlot::new_from_witness(#wrapper_fn_ident)
+                    );
+                    #ptr_ident.store(&*#slot_ident as *const _ as *const ());
                 });
             }
         }
