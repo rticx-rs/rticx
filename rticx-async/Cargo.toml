@@ -11,8 +11,8 @@ keywords = ["rtic", "rticx", "async", "embedded", "concurrency"]
 categories = ["no-std", "embedded", "asynchronous"]
 
 [dependencies]
-heapless = "0.9"
-critical-section = "1"
+heapless = "0.9.4"
+critical-section = "1.2.0"
 portable-atomic = { version = "1.15.0", default-features = false }
 
 [dev-dependencies]
