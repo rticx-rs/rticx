@@ -1,6 +1,6 @@
 [package]
 name = "rticx-async-pass"
-version = "0.2.0"
+version = "0.2.1"
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
@@ -17,7 +17,7 @@ proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true }
 rticx-core = { workspace = true }
-rticx-sw-pass = { version = "0.2.0", path = "../rticx-sw-pass" }
+rticx-sw-pass = { version = "0.2.1", path = "../rticx-sw-pass" }
 
 [dev-dependencies]
 proc-macro2 = "1.0"

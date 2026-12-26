@@ -401,7 +401,7 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "rticx-async"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "critical-section",
  "heapless",
@@ -410,7 +410,7 @@ dependencies = [
 
 [[package]]
 name = "rticx-async-pass"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "heck",
  "proc-macro2",
@@ -422,7 +422,7 @@ dependencies = [
 
 [[package]]
 name = "rticx-auto-assign"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "heck",
  "proc-macro2",
@@ -434,7 +434,7 @@ dependencies = [
 
 [[package]]
 name = "rticx-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "derive_builder",
  "heck",
@@ -447,7 +447,7 @@ dependencies = [
 
 [[package]]
 name = "rticx-cortex-m"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cortex-m",
  "rticx-async",
@@ -457,7 +457,7 @@ dependencies = [
 
 [[package]]
 name = "rticx-cortex-m-macro"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -480,7 +480,7 @@ dependencies = [
 
 [[package]]
 name = "rticx-expand"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "clap",
  "serde",
@@ -493,7 +493,7 @@ version = "0.2.0"
 
 [[package]]
 name = "rticx-sw-pass"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "heck",
  "proc-macro2",
